@@ -144,4 +144,8 @@ public class Admin implements UserDetails {
     public void setFkEndereco(Endereco fkEndereco) {
         this.fkEndereco = fkEndereco;
     }
+
+    public void setAdminNome(Object o) {
+
+    }
 }

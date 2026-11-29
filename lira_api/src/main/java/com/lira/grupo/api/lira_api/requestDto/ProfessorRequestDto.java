@@ -32,4 +32,66 @@ public class ProfessorRequestDto {
     @Schema(description = "Identificador do endereço do Professor", examples = "2")
     @NotNull(message = "O endereço do professor é obrigatório.")
     private Endereco fkEndereco;
+
+
+    public ProfessorRequestDto() {
+    }
+
+
+    public ProfessorRequestDto(String nome, String email, String senha, String telefone, LocalDate criadoEm, Endereco fkEndereco) {
+        this.nome = nome;
+        this.email = email;
+        this.senha = senha;
+        this.telefone = telefone;
+        this.criadoEm = criadoEm;
+        this.fkEndereco = fkEndereco;
+    }
+
+    public String getNome() {
+        return nome;
+    }
+
+    public void setNome(String nome) {
+        this.nome = nome;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public void setEmail(String email) {
+        this.email = email;
+    }
+
+    public String getSenha() {
+        return senha;
+    }
+
+    public void setSenha(String senha) {
+        this.senha = senha;
+    }
+
+    public String getTelefone() {
+        return telefone;
+    }
+
+    public void setTelefone(String telefone) {
+        this.telefone = telefone;
+    }
+
+    public LocalDate getCriadoEm() {
+        return criadoEm;
+    }
+
+    public void setCriadoEm(LocalDate criadoEm) {
+        this.criadoEm = criadoEm;
+    }
+
+    public Endereco getFkEndereco() {
+        return fkEndereco;
+    }
+
+    public void setFkEndereco(Endereco fkEndereco) {
+        this.fkEndereco = fkEndereco;
+    }
 }

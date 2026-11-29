@@ -1,0 +1,126 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<project version="4">
+  <component name="AutoImportSettings">
+    <option name="autoReloadType" value="SELECTIVE" />
+  </component>
+  <component name="ChangeListManager">
+    <list default="true" id="15db86e8-4620-432d-86c8-e60bf8045bc7" name="Changes" comment="">
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/AdminController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/ExperienciaController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/FormacaoController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/InstrumentoAlunoController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/ResponsavelController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/SuporteController.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/AdminRequestDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/ExperienciaRequestDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/FormacaoRequestDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/InstrumentoAlunoRequestDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/ResponsavelRequestDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/SuporteRequestDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/responseDto/AdminResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/responseDto/ExperienciaResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/responseDto/FormacaoResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/responseDto/InstrumentoAlunoResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/responseDto/ResponsavelResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/responseDto/SuporteResponseDto.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/AdminService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/ExperienciaService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/FormacaoService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/InstrumentoAlunoService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/ResponsavelService.java" afterDir="false" />
+      <change afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/SuporteService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/InstrumentoController.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/InstrumentoController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/ProfessorController.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/controller/ProfessorController.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/entity/Admin.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/entity/Admin.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/AdminMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/AdminMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/AlunoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/AlunoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/ExperienciaMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/ExperienciaMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/FormacaoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/FormacaoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/InstrumentoAlunoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/InstrumentoAlunoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/InstrumentoMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/InstrumentoMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/ProfessorMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/ProfessorMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/ResponsavelMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/ResponsavelMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/SuporteMapper.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/mapper/SuporteMapper.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/repository/ResponsavelRepository.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/repository/ResponsavelRepository.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/ProfessorRequestDto.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/requestDto/ProfessorRequestDto.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/InstrumentoService.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/InstrumentoService.java" afterDir="false" />
+      <change beforePath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/ProfessorService.java" beforeDir="false" afterPath="$PROJECT_DIR$/lira_api/src/main/java/com/lira/grupo/api/lira_api/service/ProfessorService.java" afterDir="false" />
+    </list>
+    <option name="SHOW_DIALOG" value="false" />
+    <option name="HIGHLIGHT_CONFLICTS" value="true" />
+    <option name="HIGHLIGHT_NON_ACTIVE_CHANGELIST" value="false" />
+    <option name="LAST_RESOLUTION" value="IGNORE" />
+  </component>
+  <component name="FileTemplateManagerImpl">
+    <option name="RECENT_TEMPLATES">
+      <list>
+        <option value="Interface" />
+        <option value="Class" />
+      </list>
+    </option>
+  </component>
+  <component name="Git.Settings">
+    <option name="RECENT_GIT_ROOT_PATH" value="$PROJECT_DIR$" />
+  </component>
+  <component name="GitHubPullRequestSearchHistory">{
+  &quot;lastFilter&quot;: {
+    &quot;state&quot;: &quot;OPEN&quot;,
+    &quot;assignee&quot;: &quot;pjordanf10&quot;
+  }
+}</component>
+  <component name="GithubPullRequestsUISettings">{
+  &quot;selectedUrlAndAccountId&quot;: {
+    &quot;url&quot;: &quot;https://github.com/projetoLiraGrupo/BackEnd.git&quot;,
+    &quot;accountId&quot;: &quot;3e7bf88e-710f-4d21-974d-295704b20e49&quot;
+  }
+}</component>
+  <component name="MavenImportPreferences">
+    <option name="generalSettings">
+      <MavenGeneralSettings>
+        <option name="mavenHomeTypeForPersistence" value="WRAPPER" />
+      </MavenGeneralSettings>
+    </option>
+  </component>
+  <component name="ProjectColorInfo">{
+  &quot;customColor&quot;: &quot;&quot;,
+  &quot;associatedIndex&quot;: 5
+}</component>
+  <component name="ProjectId" id="3KkXDYIOGVPoJ68PLGzivQIVaiZ" />
+  <component name="ProjectViewState">
+    <option name="hideEmptyMiddlePackages" value="true" />
+    <option name="showLibraryContents" value="true" />
+  </component>
+  <component name="PropertiesComponent">{
+  &quot;keyToString&quot;: {
+    &quot;ASKED_SHARE_PROJECT_CONFIGURATION_FILES&quot;: &quot;true&quot;,
+    &quot;ModuleVcsDetector.initialDetectionPerformed&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.ShowReadmeOnStart&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.TerminalTabsStorage.copyFrom.TerminalArrangementManager.252&quot;: &quot;true&quot;,
+    &quot;RunOnceActivity.git.unshallow&quot;: &quot;true&quot;,
+    &quot;Spring Boot.LiraApiApplication.executor&quot;: &quot;Run&quot;,
+    &quot;git-widget-placeholder&quot;: &quot;develop&quot;,
+    &quot;kotlin-language-version-configured&quot;: &quot;true&quot;,
+    &quot;project.structure.last.edited&quot;: &quot;Modules&quot;,
+    &quot;project.structure.proportion&quot;: &quot;0.15&quot;,
+    &quot;project.structure.side.proportion&quot;: &quot;0.2&quot;,
+    &quot;settings.editor.selected.configurable&quot;: &quot;preferences.pluginManager&quot;
+  }
+}</component>
+  <component name="SharedIndexes">
+    <attachedChunks>
+      <set>
+        <option value="bundled-jdk-30f59d01ecdd-2fc7cc6b9a17-intellij.indexing.shared.core-IU-253.30387.90" />
+      </set>
+    </attachedChunks>
+  </component>
+  <component name="TaskManager">
+    <task active="true" id="Default" summary="Default task">
+      <changelist id="15db86e8-4620-432d-86c8-e60bf8045bc7" name="Changes" comment="" />
+      <created>1792102420531</created>
+      <option name="number" value="Default" />
+      <option name="presentableId" value="Default" />
+      <updated>1792102420531</updated>
+    </task>
+    <servers />
+  </component>
+</project>
