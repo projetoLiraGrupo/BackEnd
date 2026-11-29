@@ -9,7 +9,7 @@ import org.springframework.stereotype.Component;
 @Component
 public class AlunoMapper {
 
-    public AlunoResponseDto toResponseDto(Aluno aluno) {
+    public static AlunoResponseDto toResponseDto(Aluno aluno) {
         return new AlunoResponseDto(
                 aluno.getAlunoNome(),
                 aluno.getAlunoEmail(),
@@ -17,13 +17,13 @@ public class AlunoMapper {
         );
     }
 
-    public Aluno toEntity(AlunoRequestDto dto) {
+    public static Aluno toEntity(AlunoRequestDto dto) {
         Aluno aluno = new Aluno();
         updateEntity(dto, aluno);
         return aluno;
     }
 
-    public void updateEntity(AlunoRequestDto dto, Aluno aluno) {
+    public static void updateEntity(AlunoRequestDto dto, Aluno aluno) {
         aluno.setAlunoNome(dto.getAlunoNome());
         aluno.setAlunoEmail(dto.getAlunoEmail());
         aluno.setAlunoCpf(normalizarCpf(dto.getAlunoCpf()));
@@ -57,7 +57,7 @@ public class AlunoMapper {
         }
     }
 
-    public String normalizarCpf(String cpf) {
+    public static String normalizarCpf(String cpf) {
         if (cpf == null) {
             return null;
         }
