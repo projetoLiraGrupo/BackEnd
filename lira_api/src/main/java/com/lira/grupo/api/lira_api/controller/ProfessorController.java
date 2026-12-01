@@ -40,14 +40,14 @@ public class ProfessorController {
     @PostMapping
     public ResponseEntity<ProfessorResponseDto> cadastrar(@Valid @RequestBody ProfessorRequestDto professorParaCadastrar){
         Professor professor = ProfessorMapper.toEntity(professorParaCadastrar);
-        return ResponseEntity.status(201).body(ProfessorMapper.toResponse(professorService.cadastrar(professor)));
+        return ResponseEntity.status(201).body(ProfessorMapper.toResponse(professorService.cadastrar(professor, professorParaCadastrar.getFkEndereco())));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<ProfessorResponseDto> atualizar(
             @Valid @RequestBody ProfessorRequestDto professorParaAtualizar, @PathVariable Integer id){
         Professor professor = ProfessorMapper.toEntity(professorParaAtualizar);
-        return ResponseEntity.status(200).body(ProfessorMapper.toResponse(professorService.atualizar(id, professor)));
+        return ResponseEntity.status(200).body(ProfessorMapper.toResponse(professorService.atualizar(id, professor, professorParaAtualizar.getFkEndereco())));
     }
 
     @DeleteMapping("/{id}")

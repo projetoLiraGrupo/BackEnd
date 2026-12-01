@@ -59,14 +59,6 @@ public class ProfessorMapper{
         professor.setEmail(requestDto.getEmail());
         professor.setTelefone(requestDto.getTelefone());
         professor.setCriadoEm(requestDto.getCriadoEm());
-        Endereco endereco = new Endereco();
-        endereco.setIdEndereco(requestDto.getFkEndereco().getIdEndereco());
-        endereco.setCep(requestDto.getFkEndereco().getCep());
-        endereco.setLogradouro(requestDto.getFkEndereco().getLogradouro());
-        endereco.setNumero(requestDto.getFkEndereco().getNumero());
-        endereco.setComplemento(requestDto.getFkEndereco().getComplemento());
-        professor.setFkEndereco(endereco);
-
         return professor;
     }
 }
