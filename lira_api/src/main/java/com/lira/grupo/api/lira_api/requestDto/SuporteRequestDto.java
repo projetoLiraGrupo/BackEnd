@@ -1,45 +1,52 @@
 package com.lira.grupo.api.lira_api.requestDto;
 
 import com.lira.grupo.api.lira_api.entity.Aluno;
+import io.swagger.v3.oas.annotations.media.Schema;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@Schema(description = "Dados para cadastrar ou atualizar um suporte")
 public class SuporteRequestDto {
 
-    @NotNull
-    private Integer idSuporte;
-
+    @Schema(
+            description = "Nível do suporte",
+            examples = "Alto"
+    )
     @NotBlank
     private String nivel;
 
+    @Schema(
+            description = "Descrição do suporte",
+            examples = "Aluno com dificuldade de acompanhar as aulas"
+    )
     @NotNull
-    private Long descricao;
+    private String descricao;
 
+    @Schema(
+            description = "Tipo do suporte",
+            examples = "Pedagógico"
+    )
     @NotBlank
     private String tipo;
 
+    @Schema(
+            description = "Identificador de um aluno já cadastrado, ao qual o suporte será vinculado",
+            examples = "1"
+    )
     @NotNull
-    private Aluno fkAluno;
+    @Min(1)
+    private Integer fkAluno;
 
 
     public SuporteRequestDto() {
     }
 
-
-    public SuporteRequestDto(Integer idSuporte, String nivel, Long descricao, String tipo, Aluno fkAluno) {
-        this.idSuporte = idSuporte;
+    public SuporteRequestDto(String nivel, String descricao, String tipo, Integer fkAluno) {
         this.nivel = nivel;
         this.descricao = descricao;
         this.tipo = tipo;
         this.fkAluno = fkAluno;
-    }
-
-    public Integer getIdSuporte() {
-        return idSuporte;
-    }
-
-    public void setIdSuporte(Integer idSuporte) {
-        this.idSuporte = idSuporte;
     }
 
     public String getNivel() {
@@ -50,11 +57,11 @@ public class SuporteRequestDto {
         this.nivel = nivel;
     }
 
-    public Long getDescricao() {
+    public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricao(Long descricao) {
+    public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 
@@ -66,11 +73,11 @@ public class SuporteRequestDto {
         this.tipo = tipo;
     }
 
-    public Aluno getFkAluno() {
+    public Integer getFkAluno() {
         return fkAluno;
     }
 
-    public void setFkAluno(Aluno fkAluno) {
+    public void setFkAluno(Integer fkAluno) {
         this.fkAluno = fkAluno;
     }
 }

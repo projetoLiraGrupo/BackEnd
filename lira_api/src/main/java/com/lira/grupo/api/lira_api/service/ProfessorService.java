@@ -5,6 +5,8 @@ import com.lira.grupo.api.lira_api.exception.ResourceNotFoundException;
 import com.lira.grupo.api.lira_api.repository.ProfessorRepository;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDate;
+import java.util.ArrayList;
 import java.util.List;
 
 @Service
@@ -45,4 +47,6 @@ public class ProfessorService {
 
         professorRepository.deleteById(id);
     }
+
+
 }

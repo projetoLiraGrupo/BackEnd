@@ -38,7 +38,6 @@ public class SuporteMapper {
         entity.setNivel(requestDto.getNivel());
         entity.setTipo(requestDto.getTipo());
         entity.setDescricao(requestDto.getDescricao());
-        entity.setFkAluno(requestDto.getFkAluno());
 
         return entity;
     }

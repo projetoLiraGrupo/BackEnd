@@ -11,21 +11,20 @@ public class InstrumentoProfessor {
 
     @ManyToOne
     @JoinColumn(name = "fk_professor")
-    private Professor fkProfessor;
+    private Professor professor;
 
     @ManyToOne
     @JoinColumn(name = "fk_instrumento")
-    private Instrumento fkInstrumento;
+    private Instrumento instrumento;
 
 
     public InstrumentoProfessor() {
     }
 
-
-    public InstrumentoProfessor(Integer idInstrumentoProfessor, Professor fkProfessor, Instrumento fkInstrumento) {
+    public InstrumentoProfessor(Integer idInstrumentoProfessor, Professor professor, Instrumento instrumento) {
         this.idInstrumentoProfessor = idInstrumentoProfessor;
-        this.fkProfessor = fkProfessor;
-        this.fkInstrumento = fkInstrumento;
+        this.professor = professor;
+        this.instrumento = instrumento;
     }
 
     public Integer getIdInstrumentoProfessor() {
@@ -36,19 +35,19 @@ public class InstrumentoProfessor {
         this.idInstrumentoProfessor = idInstrumentoProfessor;
     }
 
-    public Professor getFkProfessor() {
-        return fkProfessor;
+    public Professor getProfessor() {
+        return professor;
     }
 
-    public void setFkProfessor(Professor fkProfessor) {
-        this.fkProfessor = fkProfessor;
+    public void setProfessor(Professor professor) {
+        this.professor = professor;
     }
 
-    public Instrumento getFkInstrumento() {
-        return fkInstrumento;
+    public Instrumento getInstrumento() {
+        return instrumento;
     }
 
-    public void setFkInstrumento(Instrumento fkInstrumento) {
-        this.fkInstrumento = fkInstrumento;
+    public void setInstrumento(Instrumento instrumento) {
+        this.instrumento = instrumento;
     }
 }

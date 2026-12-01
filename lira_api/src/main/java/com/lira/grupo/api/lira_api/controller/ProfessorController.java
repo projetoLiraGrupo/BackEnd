@@ -1,14 +1,18 @@
 package com.lira.grupo.api.lira_api.controller;
 
 import com.lira.grupo.api.lira_api.entity.Professor;
+import com.lira.grupo.api.lira_api.mapper.FormacaoMapper;
 import com.lira.grupo.api.lira_api.mapper.ProfessorMapper;
 import com.lira.grupo.api.lira_api.requestDto.ProfessorRequestDto;
+import com.lira.grupo.api.lira_api.responseDto.FormacaoResponseDto;
 import com.lira.grupo.api.lira_api.responseDto.ProfessorResponseDto;
 import com.lira.grupo.api.lira_api.service.ProfessorService;
 import jakarta.validation.Valid;
+import org.springframework.format.annotation.DateTimeFormat;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
+import java.time.LocalDate;
 import java.util.List;
 
 @RestController
@@ -51,4 +55,17 @@ public class ProfessorController {
         professorService.deletar(id);
         return ResponseEntity.noContent().build();
     }
+
+//    @GetMapping()
+//    public ResponseEntity<List<ProfessorResponseDto>> buscarPorFormacaoParametrizada(
+//            @RequestParam(required = false) String curso,
+//            @RequestParam(required = false) String instituicao,
+//            @RequestParam(required = false) String grau,
+//            @RequestParam(required = false)
+//            @DateTimeFormat(iso = DateTimeFormat.ISO.DATE) LocalDate dtTermino
+//    ){
+//        List<Professor> professores = professorService.buscarPorFormacao(curso, instituicao, grau, dtTermino);
+//        return ResponseEntity.status(200).body(ProfessorMapper.toResponse(professores));
+//    }
+
 }
