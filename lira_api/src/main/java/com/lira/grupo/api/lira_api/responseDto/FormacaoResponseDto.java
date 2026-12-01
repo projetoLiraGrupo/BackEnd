@@ -1,18 +1,54 @@
 package com.lira.grupo.api.lira_api.responseDto;
 
 import com.lira.grupo.api.lira_api.entity.Professor;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
+@Schema(description = "Representa os dados retornados pela API relacionado à formação")
 public class FormacaoResponseDto {
 
+    @Schema(
+            description = "Identificador da formação",
+            examples = "1"
+    )
     private Integer idFormacao;
+
+    @Schema(
+            description = "Nome do curso",
+            examples = "Música"
+    )
     private String curso;
+
+    @Schema(
+            description = "Instituição onde a formação foi realizada",
+            examples = "Universidade de São Paulo"
+    )
     private String instituicao;
+
+    @Schema(
+            description = "Grau da formação",
+            examples = "Graduação"
+    )
     private String grau;
+
+    @Schema(
+            description = "Situação da formação",
+            examples = "Concluído"
+    )
     private String status;
+
+    @Schema(
+            description = "Data de término da formação, no formato AAAA-MM-DD",
+            examples = "2024-12-15"
+    )
     private LocalDate dtTermino;
+
+    @Schema(
+            description = "Professor vinculado à formação",
+            implementation = ProfessorResponseDto.class
+    )
     private Professor fkProfessor;
 
 
