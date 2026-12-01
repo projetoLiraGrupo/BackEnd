@@ -10,12 +10,12 @@ public class InstrumentoRequestDto {
     private String nome;
     @Schema(description = "Descrição do intrumento", examples = "Instrumento de cordas que produz sons graves, utilizado em diversos estilos musicais e ideal para acompanhar bandas e desenvolver ritmo e percepção musical.")
     @NotBlank(message = "A descrição é obrigatória.")
-    private Long descricao;
+    private String descricao;
 
     public InstrumentoRequestDto() {
     }
 
-    public InstrumentoRequestDto(String nome, Long descricao) {
+    public InstrumentoRequestDto(String nome, String descricao) {
         this.nome = nome;
         this.descricao = descricao;
     }
@@ -28,11 +28,11 @@ public class InstrumentoRequestDto {
         this.nome = nome;
     }
 
-    public Long getDescricao() {
+    public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricao(Long descricao) {
+    public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 }
