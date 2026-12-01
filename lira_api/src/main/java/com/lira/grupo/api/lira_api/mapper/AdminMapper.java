@@ -49,8 +49,6 @@ public class AdminMapper {
         entity.setCriadoEm(requestDto.getCriadoEm());
         entity.setAtualizadoEm(requestDto.getAtualizadoEm());
         entity.setAdminSenha(requestDto.getAdminSenha());
-        entity.setFkEndereco(requestDto.getFkEndereco());
-
         return entity;
     }
 }

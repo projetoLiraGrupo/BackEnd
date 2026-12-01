@@ -34,14 +34,14 @@ public class AdminController {
     @PostMapping
     public ResponseEntity<AdminResponseDto> cadastrar(@Valid @RequestBody AdminRequestDto requestDto){
         Admin admin = AdminMapper.toEntity(requestDto);
-        return ResponseEntity.status(201).body(AdminMapper.toResponse(adminService.cadastrar(admin)));
+        return ResponseEntity.status(201).body(AdminMapper.toResponse(adminService.cadastrar(admin, requestDto.getFkEndereco())));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<AdminResponseDto> atualizar(
             @Valid @RequestBody AdminRequestDto requestDto, @PathVariable Integer id){
         Admin admin = AdminMapper.toEntity(requestDto);
-        return ResponseEntity.status(200).body(AdminMapper.toResponse(adminService.atualizar(id, admin)));
+        return ResponseEntity.status(200).body(AdminMapper.toResponse(adminService.atualizar(id, admin, requestDto.getFkEndereco())));
     }
 
     @DeleteMapping("/{id}")
