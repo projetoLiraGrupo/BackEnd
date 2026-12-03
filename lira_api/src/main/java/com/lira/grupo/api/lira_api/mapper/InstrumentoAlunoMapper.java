@@ -1,5 +1,7 @@
 package com.lira.grupo.api.lira_api.mapper;
 
+import com.lira.grupo.api.lira_api.entity.Aluno;
+import com.lira.grupo.api.lira_api.entity.Instrumento;
 import com.lira.grupo.api.lira_api.entity.InstrumentoAluno;
 import com.lira.grupo.api.lira_api.requestDto.InstrumentoAlunoRequestDto;
 import com.lira.grupo.api.lira_api.responseDto.InstrumentoAlunoResponseDto;
@@ -36,10 +38,14 @@ public class InstrumentoAlunoMapper {
 
     public static InstrumentoAluno toEntity(InstrumentoAlunoRequestDto requestDto){
         InstrumentoAluno entity = new InstrumentoAluno();
-        entity.setIdInstrumentoAluno(requestDto.getIdInstrumentoAluno());
         entity.setNivel(requestDto.getNivel());
-        entity.setFkAluno(requestDto.getFkAluno());
-        entity.setFkInstrumento(requestDto.getFkInstrumento());
+        Aluno aluno = new Aluno();
+        aluno.setIdAluno(requestDto.getFkAluno());
+        entity.setFkAluno(aluno);
+
+        Instrumento instrumento = new Instrumento();
+        instrumento.setIdInstrumento(requestDto.getFkInstrumento());
+        entity.setFkInstrumento(instrumento);
 
         return entity;
     }
