@@ -3,16 +3,28 @@ package com.lira.grupo.api.lira_api.requestDto;
 import com.lira.grupo.api.lira_api.entity.Aluno;
 import com.lira.grupo.api.lira_api.entity.Instrumento;
 import com.lira.grupo.api.lira_api.entity.Professor;
+import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
+@Schema(description = "Dados para vincular ou atualizar o vínculo entre instrumento e professor")
 public class InstrumentoProfessorRequestDto {
+
+    @Schema(
+            description = "Identificador de um professor já cadastrado",
+            examples = "1"
+    )
     @NotNull
-    @Min(0)
+    @Min(1)
     private Integer fkProfessor;
+
+    @Schema(
+            description = "Identificador de um instrumento já cadastrado",
+            examples = "1"
+    )
     @NotNull
-    @Min(0)
+    @Min(1)
     private Integer fkInstrumento;
 
     public InstrumentoProfessorRequestDto() {

@@ -128,7 +128,8 @@ public class InstrumentoController {
             )
             @Valid @RequestBody InstrumentoRequestDto requestDto){
         Instrumento instrumento = InstrumentoMapper.toEntity(requestDto);
-        return ResponseEntity.status(201).body(InstrumentoMapper.toResponse(instrumentoService.cadastrar(instrumento)));
+        return ResponseEntity.status(201).body(
+                InstrumentoMapper.toResponse(instrumentoService.cadastrar(instrumento)));
     }
 
     @Operation(
