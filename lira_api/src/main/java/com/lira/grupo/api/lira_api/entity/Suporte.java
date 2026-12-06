@@ -14,7 +14,7 @@ public class Suporte {
     private String nivel;
 
     @Column(name = "descricao")
-    private Long descricao;
+    private String descricao;
 
     @Column(name = "tipo")
     private String tipo;
@@ -23,12 +23,10 @@ public class Suporte {
     @JoinColumn(name = "fk_aluno")
     private Aluno fkAluno;
 
-
     public Suporte() {
     }
 
-
-    public Suporte(Integer idSuporte, String nivel, Long descricao, String tipo, Aluno fkAluno) {
+    public Suporte(Integer idSuporte, String nivel, String descricao, String tipo, Aluno fkAluno) {
         this.idSuporte = idSuporte;
         this.nivel = nivel;
         this.descricao = descricao;
@@ -52,11 +50,11 @@ public class Suporte {
         this.nivel = nivel;
     }
 
-    public Long getDescricao() {
+    public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricao(Long descricao) {
+    public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 

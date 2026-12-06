@@ -2,6 +2,7 @@ package com.lira.grupo.api.lira_api.requestDto;
 
 import com.lira.grupo.api.lira_api.entity.Endereco;
 import jakarta.validation.constraints.Email;
+import jakarta.validation.constraints.Min;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.NotNull;
 
@@ -26,14 +27,15 @@ public class AdminRequestDto {
     private String adminSenha;
 
     @NotNull
-    private Endereco fkEndereco;
+    @Min(1)
+    private Integer fkEndereco;
 
 
     public AdminRequestDto() {
     }
 
 
-    public AdminRequestDto(LocalDateTime criadoEm, LocalDateTime atualizadoEm, String adminNome, String adminEmail, String adminSenha, Endereco fkEndereco) {
+    public AdminRequestDto(LocalDateTime criadoEm, LocalDateTime atualizadoEm, String adminNome, String adminEmail, String adminSenha, Integer fkEndereco) {
         this.criadoEm = criadoEm;
         this.atualizadoEm = atualizadoEm;
         this.adminNome = adminNome;
@@ -82,11 +84,11 @@ public class AdminRequestDto {
         this.adminSenha = adminSenha;
     }
 
-    public Endereco getFkEndereco() {
+    public Integer getFkEndereco() {
         return fkEndereco;
     }
 
-    public void setFkEndereco(Endereco fkEndereco) {
+    public void setFkEndereco(Integer fkEndereco) {
         this.fkEndereco = fkEndereco;
     }
 }

@@ -14,14 +14,14 @@ public class Instrumento {
     private String nome;
 
     @Column(name = "descricao")
-    private Long descricao;
+    private String descricao;
 
 
     public Instrumento() {
     }
 
 
-    public Instrumento(Integer idInstrumento, String nome, Long descricao) {
+    public Instrumento(Integer idInstrumento, String nome, String descricao) {
         this.idInstrumento = idInstrumento;
         this.nome = nome;
         this.descricao = descricao;
@@ -43,11 +43,11 @@ public class Instrumento {
         this.nome = nome;
     }
 
-    public Long getDescricao() {
+    public String getDescricao() {
         return descricao;
     }
 
-    public void setDescricao(Long descricao) {
+    public void setDescricao(String descricao) {
         this.descricao = descricao;
     }
 }

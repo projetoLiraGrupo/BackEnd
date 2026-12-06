@@ -46,12 +46,13 @@ public class EnderecoController {
                                     value =
                                     """
                                             {
-                                              "status": 400,
-                                              "error": "Bad Request",
-                                              "message": "Requisição malFformada ou dados inválidos.",
-                                              "path": "/enderecos",
-                                              "timestamp": "2026-10-24T10:45:07.0040695"
-                                            }
+                                                "status": 400,
+                                                "error": "Bad Request",
+                                                "message": "Corpo da requisição inválido ou malformado.",
+                                                "path": "/enderecos",
+                                                "details": [],
+                                                "timestamp": "2026-12-01T17:55:16.7324897"
+                                              }
                                             """
                             )
                     )
@@ -203,7 +204,7 @@ public class EnderecoController {
     )
     @ApiResponses({
             @ApiResponse(
-                    responseCode = "203",
+                    responseCode = "204",
                     description = "Endereço Deletado com sucesso",
                     content = @Content(
                             mediaType = "application/json"

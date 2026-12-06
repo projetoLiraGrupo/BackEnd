@@ -31,14 +31,14 @@ public class ProfessorRequestDto {
 
     @Schema(description = "Identificador do endereço do Professor", examples = "2")
     @NotNull(message = "O endereço do professor é obrigatório.")
-    private Endereco fkEndereco;
+    private Integer fkEndereco;
 
 
     public ProfessorRequestDto() {
     }
 
 
-    public ProfessorRequestDto(String nome, String email, String senha, String telefone, LocalDate criadoEm, Endereco fkEndereco) {
+    public ProfessorRequestDto(String nome, String email, String senha, String telefone, LocalDate criadoEm, Integer fkEndereco) {
         this.nome = nome;
         this.email = email;
         this.senha = senha;
@@ -87,11 +87,11 @@ public class ProfessorRequestDto {
         this.criadoEm = criadoEm;
     }
 
-    public Endereco getFkEndereco() {
+    public Integer getFkEndereco() {
         return fkEndereco;
     }
 
-    public void setFkEndereco(Endereco fkEndereco) {
+    public void setFkEndereco(Integer fkEndereco) {
         this.fkEndereco = fkEndereco;
     }
 }

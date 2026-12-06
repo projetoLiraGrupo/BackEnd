@@ -30,7 +30,6 @@ public class FormacaoMapper {
         entity.setGrau(requestDto.getGrau());
         entity.setStatus(requestDto.getStatus());
         entity.setDtTermino(requestDto.getDtTermino());
-        entity.setFkProfessor(requestDto.getFkProfessor());
 
         return entity;
     }

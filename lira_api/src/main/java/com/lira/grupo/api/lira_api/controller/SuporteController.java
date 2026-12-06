@@ -34,14 +34,14 @@ public class SuporteController {
     @PostMapping
     public ResponseEntity<SuporteResponseDto> cadastrar(@Valid @RequestBody SuporteRequestDto requestDto){
         Suporte suporte = SuporteMapper.toEntity(requestDto);
-        return ResponseEntity.status(201).body(SuporteMapper.toResponse(suporteService.cadastrar(suporte)));
+        return ResponseEntity.status(201).body(SuporteMapper.toResponse(suporteService.cadastrar(suporte, requestDto.getFkAluno())));
     }
 
     @PutMapping("/{id}")
     public ResponseEntity<SuporteResponseDto> atualizar(
             @Valid @RequestBody SuporteRequestDto requestDto, @PathVariable Integer id){
         Suporte suporte = SuporteMapper.toEntity(requestDto);
-        return ResponseEntity.status(200).body(SuporteMapper.toResponse(suporteService.atualizar(id, suporte)));
+        return ResponseEntity.status(200).body(SuporteMapper.toResponse(suporteService.atualizar(id, suporte, requestDto.getFkAluno())));
     }
 
     @DeleteMapping("/{id}")

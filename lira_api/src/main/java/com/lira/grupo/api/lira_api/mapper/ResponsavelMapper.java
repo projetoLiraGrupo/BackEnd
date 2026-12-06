@@ -20,8 +20,6 @@ public class ResponsavelMapper {
         Responsavel entity = new Responsavel();
         entity.setNome(responsavelRequestDto.getNome());
         entity.setTelefone(responsavelRequestDto.getTelefone());
-        entity.setFkEndereco(responsavelRequestDto.getFkEndereco());
-
         return entity;
     }
 }

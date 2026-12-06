@@ -22,8 +22,6 @@ public class ExperienciaMapper {
         entity.setExperiencia(requestDto.getExperiencia());
         entity.setInicioEm(requestDto.getInicioEm());
         entity.setTerminoEm(requestDto.getTerminoEm());
-        entity.setFkProfessor(requestDto.getFkProfessor());
-
         return entity;
     }
 }

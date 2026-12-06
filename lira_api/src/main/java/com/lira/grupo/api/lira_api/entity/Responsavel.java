@@ -10,10 +10,10 @@ public class Responsavel {
     @Column(name = "id_responsavel")
     private Integer idResponsavel;
 
-    @Column(name = "nome")
+    @Column(name = "nome", nullable = false, length = 100)
     private String nome;
 
-    @Column(name = "telefone")
+    @Column(name = "telefone", nullable = false, length = 20)
     private String telefone;
 
     @ManyToOne

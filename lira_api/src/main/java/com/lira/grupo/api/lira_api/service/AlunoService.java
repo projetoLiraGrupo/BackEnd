@@ -35,10 +35,9 @@ public class AlunoService {
     @Transactional
     public AlunoResponseDto cadastrar(AlunoRequestDto dto) {
         validarConflitosDeCadastro(dto);
-
+        buscarEndereco(dto.getFkEndereco());
         Aluno aluno = new Aluno();
         aplicarDadosCompletos(aluno, dto);
-
         return AlunoResponseDto.from(alunoRepository.save(aluno));
     }
 
@@ -59,6 +58,7 @@ public class AlunoService {
     public AlunoResponseDto atualizar(Integer id, AlunoRequestDto dto) {
         Aluno aluno = buscarAluno(id);
         validarConflitosDeAtualizacao(id, dto);
+        buscarEndereco(dto.getFkEndereco());
         aplicarDadosCompletos(aluno, dto);
 
         return AlunoResponseDto.from(alunoRepository.save(aluno));
@@ -88,6 +88,7 @@ public class AlunoService {
             aluno.setAlunoSenha(passwordEncoder.encode(dto.getAlunoSenha()));
         }
         if (dto.getFkEndereco() != null) {
+            buscarEndereco(dto.getFkEndereco());
             aluno.setEndereco(buscarEndereco(dto.getFkEndereco()));
         }
 

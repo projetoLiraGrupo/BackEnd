@@ -6,7 +6,7 @@ import jakarta.persistence.*;
 public class InstrumentoAluno {
 
     @Id
-    @GeneratedValue
+    @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Integer idInstrumentoAluno;
 
     @ManyToOne
