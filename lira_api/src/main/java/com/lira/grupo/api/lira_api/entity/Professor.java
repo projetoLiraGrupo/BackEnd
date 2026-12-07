@@ -1,11 +1,20 @@
 package com.lira.grupo.api.lira_api.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.lira.grupo.api.lira_api.config.security.Perfil;
+import com.lira.grupo.api.lira_api.config.security.UsuarioAutenticavel;
 import jakarta.persistence.*;
 
 import java.time.LocalDate;
 
 @Entity
-public class Professor {
+// Formação e Experiência embutem a entidade Professor nas respostas: nunca devolver a senha nem os campos de login.
+@JsonIgnoreProperties(
+        value = {"senha", "password", "username", "authorities", "accountNonExpired",
+                "accountNonLocked", "credentialsNonExpired", "enabled", "idUsuario", "nomeUsuario", "perfil"},
+        allowSetters = true
+)
+public class Professor implements UsuarioAutenticavel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -44,6 +53,51 @@ public class Professor {
         this.telefone = telefone;
         this.criadoEm = criadoEm;
         this.fkEndereco = fkEndereco;
+    }
+
+    @Override
+    public Integer getIdUsuario() {
+        return idProfessor;
+    }
+
+    @Override
+    public String getNomeUsuario() {
+        return nome;
+    }
+
+    @Override
+    public Perfil getPerfil() {
+        return Perfil.PROFESSOR;
+    }
+
+    @Override
+    public String getPassword() {
+        return senha;
+    }
+
+    @Override
+    public String getUsername() {
+        return email;
+    }
+
+    @Override
+    public boolean isAccountNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isAccountNonLocked() {
+        return true;
+    }
+
+    @Override
+    public boolean isCredentialsNonExpired() {
+        return true;
+    }
+
+    @Override
+    public boolean isEnabled() {
+        return true;
     }
 
     public Integer getIdProfessor() {

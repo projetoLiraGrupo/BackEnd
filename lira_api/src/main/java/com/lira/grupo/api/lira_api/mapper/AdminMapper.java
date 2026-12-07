@@ -13,11 +13,10 @@ public class AdminMapper {
     public static AdminResponseDto toResponse(Admin entity){
         AdminResponseDto dto = new AdminResponseDto();
         dto.setIdAdmin(entity.getIdAdmin());
-        dto.setAdminNome(entity.getadminNome());
+        dto.setAdminNome(entity.getAdminNome());
         dto.setAdminEmail(entity.getAdminEmail());
         dto.setCriadoEm(entity.getCriadoEm());
         dto.setAtualizadoEm(entity.getAtualizadoEm());
-        dto.setAdminSenha(entity.getAdminSenha());
         dto.setFkEndereco(entity.getFkEndereco());
 
         return dto;
@@ -29,11 +28,10 @@ public class AdminMapper {
         for (Admin entity : entitys) {
             AdminResponseDto dto = new AdminResponseDto();
             dto.setIdAdmin(entity.getIdAdmin());
-            dto.setAdminNome(entity.getadminNome());
+            dto.setAdminNome(entity.getAdminNome());
             dto.setAdminEmail(entity.getAdminEmail());
             dto.setCriadoEm(entity.getCriadoEm());
             dto.setAtualizadoEm(entity.getAtualizadoEm());
-            dto.setAdminSenha(entity.getAdminSenha());
             dto.setFkEndereco(entity.getFkEndereco());
 
             dtos.add(dto);

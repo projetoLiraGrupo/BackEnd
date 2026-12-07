@@ -1,5 +1,6 @@
 package com.lira.grupo.api.lira_api.controller;
 
+import com.lira.grupo.api.lira_api.config.security.UsuarioAutenticavel;
 import com.lira.grupo.api.lira_api.entity.Aluno;
 import com.lira.grupo.api.lira_api.responseDto.AlunoAulaResponseDto;
 import com.lira.grupo.api.lira_api.service.AlunoAulaService;
@@ -13,12 +14,15 @@ import io.swagger.v3.oas.annotations.responses.ApiResponses;
 import io.swagger.v3.oas.annotations.tags.Tag;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.Authentication;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.web.bind.annotation.DeleteMapping;
 import org.springframework.web.bind.annotation.GetMapping;
 import org.springframework.web.bind.annotation.PathVariable;
 import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.server.ResponseStatusException;
 
 import java.util.List;
 
@@ -56,7 +60,7 @@ public class AlunoAulaController {
             @Parameter(description = "Identificador da aula", example = "1")
             @PathVariable Integer idAula
     ) {
-        AlunoAulaResponseDto marcacao = alunoAulaService.marcar(aluno.getIdAluno(), idAula);
+        AlunoAulaResponseDto marcacao = alunoAulaService.marcar(idDoAlunoLogado(aluno), idAula);
         return ResponseEntity.status(HttpStatus.CREATED).body(marcacao);
     }
 
@@ -76,7 +80,7 @@ public class AlunoAulaController {
             @Parameter(description = "Identificador da aula", example = "1")
             @PathVariable Integer idAula
     ) {
-        alunoAulaService.desmarcar(aluno.getIdAluno(), idAula);
+        alunoAulaService.desmarcar(idDoAlunoLogado(aluno), idAula);
         return ResponseEntity.noContent().build();
     }
 
@@ -99,7 +103,7 @@ public class AlunoAulaController {
     public ResponseEntity<List<AlunoAulaResponseDto>> listarMinhasAulas(
             @Parameter(hidden = true) @AuthenticationPrincipal Aluno aluno
     ) {
-        return ResponseEntity.ok(alunoAulaService.listarAulasDoAluno(aluno.getIdAluno()));
+        return ResponseEntity.ok(alunoAulaService.listarAulasDoAluno(idDoAlunoLogado(aluno)));
     }
 
     @Operation(
@@ -124,5 +128,23 @@ public class AlunoAulaController {
             @PathVariable Integer idAula
     ) {
         return ResponseEntity.ok(alunoAulaService.listarAlunosDaAula(idAula));
+    }
+
+    /**
+     * O principal só é um Aluno quando quem fez login foi um aluno. Sem login → 401;
+     * logado como professor ou admin → 403 (em vez de NullPointerException / 500).
+     */
+    private Integer idDoAlunoLogado(Aluno aluno) {
+        if (aluno != null) {
+            return aluno.getIdAluno();
+        }
+
+        Authentication authentication = SecurityContextHolder.getContext().getAuthentication();
+        boolean logado = authentication != null && authentication.getPrincipal() instanceof UsuarioAutenticavel;
+
+        if (logado) {
+            throw new ResponseStatusException(HttpStatus.FORBIDDEN, "Apenas alunos podem acessar este recurso.");
+        }
+        throw new ResponseStatusException(HttpStatus.UNAUTHORIZED, "Faça login como aluno para acessar este recurso.");
     }
 }

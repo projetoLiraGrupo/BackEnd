@@ -1,6 +1,5 @@
 package com.lira.grupo.api.lira_api.config.security;
 
-import com.lira.grupo.api.lira_api.repository.AlunoRepository;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
 import jakarta.servlet.http.Cookie;
@@ -19,11 +18,11 @@ public class SecurityFilter extends OncePerRequestFilter {
     public static final String COOKIE_NAME = "authToken";
 
     private final TokenService tokenService;
-    private final AlunoRepository alunoRepository;
+    private final AutenticacaoService autenticacaoService;
 
-    public SecurityFilter(TokenService tokenService, AlunoRepository alunoRepository) {
+    public SecurityFilter(TokenService tokenService, AutenticacaoService autenticacaoService) {
         this.tokenService = tokenService;
-        this.alunoRepository = alunoRepository;
+        this.autenticacaoService = autenticacaoService;
     }
 
     @Override
@@ -36,19 +35,19 @@ public class SecurityFilter extends OncePerRequestFilter {
         String token = recuperarToken(request);
 
         if (token != null && SecurityContextHolder.getContext().getAuthentication() == null) {
-            String email = tokenService.validarToken(token);
+            tokenService.validarToken(token)
+                    .flatMap(dados -> autenticacaoService.buscarPorEmail(dados.perfil(), dados.email()))
+                    .ifPresent(usuario -> {
+                        // O principal é a própria entidade (Aluno, Professor ou Admin),
+                        // então @AuthenticationPrincipal Aluno/Professor/Admin funciona nos controllers.
+                        var authentication = new UsernamePasswordAuthenticationToken(
+                                usuario,
+                                null,
+                                usuario.getAuthorities()
+                        );
 
-            if (email != null) {
-                alunoRepository.findByAlunoEmail(email).ifPresent(aluno -> {
-                    var authentication = new UsernamePasswordAuthenticationToken(
-                            aluno,
-                            null,
-                            aluno.getAuthorities()
-                    );
-
-                    SecurityContextHolder.getContext().setAuthentication(authentication);
-                });
-            }
+                        SecurityContextHolder.getContext().setAuthentication(authentication);
+                    });
         }
 
         filterChain.doFilter(request, response);

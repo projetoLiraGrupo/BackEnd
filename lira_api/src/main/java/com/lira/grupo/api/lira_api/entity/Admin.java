@@ -1,19 +1,22 @@
 package com.lira.grupo.api.lira_api.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.lira.grupo.api.lira_api.config.security.Perfil;
+import com.lira.grupo.api.lira_api.config.security.UsuarioAutenticavel;
 import jakarta.persistence.*;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDateTime;
-import java.util.Collection;
-import java.util.List;
 
 @Entity
 @Table(name = "admin")
-public class Admin implements UserDetails {
+@JsonIgnoreProperties(
+        value = {"adminSenha", "password", "username", "authorities", "accountNonExpired",
+                "accountNonLocked", "credentialsNonExpired", "enabled", "idUsuario", "nomeUsuario", "perfil"},
+        allowSetters = true
+)
+public class Admin implements UsuarioAutenticavel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -41,11 +44,22 @@ public class Admin implements UserDetails {
     @JoinColumn(name = "fk_endereco", nullable = false)
     private Endereco fkEndereco;
 
-    @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
-    }
     public Admin() {
+    }
+
+    @Override
+    public Integer getIdUsuario() {
+        return idAdmin;
+    }
+
+    @Override
+    public String getNomeUsuario() {
+        return adminNome;
+    }
+
+    @Override
+    public Perfil getPerfil() {
+        return Perfil.ADMIN;
     }
 
 
@@ -113,11 +127,11 @@ public class Admin implements UserDetails {
         this.atualizadoEm = atualizadoEm;
     }
 
-    public String getadminNome() {
+    public String getAdminNome() {
         return adminNome;
     }
 
-    public void setadminNome(String adminNome) {
+    public void setAdminNome(String adminNome) {
         this.adminNome = adminNome;
     }
 
@@ -145,7 +159,4 @@ public class Admin implements UserDetails {
         this.fkEndereco = fkEndereco;
     }
 
-    public void setAdminNome(Object o) {
-
-    }
 }
