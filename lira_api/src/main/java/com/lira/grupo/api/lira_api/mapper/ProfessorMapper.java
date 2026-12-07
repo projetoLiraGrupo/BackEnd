@@ -57,6 +57,7 @@ public class ProfessorMapper{
         Professor professor = new Professor();
         professor.setNome(requestDto.getNome());
         professor.setEmail(requestDto.getEmail());
+        professor.setSenha(requestDto.getSenha());
         professor.setTelefone(requestDto.getTelefone());
         professor.setCriadoEm(requestDto.getCriadoEm());
         return professor;

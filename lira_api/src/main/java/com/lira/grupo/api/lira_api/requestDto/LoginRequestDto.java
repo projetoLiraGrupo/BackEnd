@@ -1,5 +1,6 @@
 package com.lira.grupo.api.lira_api.requestDto;
 
+import com.lira.grupo.api.lira_api.config.security.Perfil;
 import io.swagger.v3.oas.annotations.media.Schema;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
@@ -15,11 +16,24 @@ public class LoginRequestDto {
     @Schema(description = "Senha do usuário", example = "0culos&Capa")
     private String senha;
 
+    @Schema(
+            description = "Opcional. Tipo de usuário (ALUNO, PROFESSOR ou ADMIN). "
+                    + "Se não for informado, o e-mail é procurado em alunos, depois professores, depois admins.",
+            example = "ALUNO"
+    )
+    private Perfil perfil;
+
     public LoginRequestDto() {}
 
     public LoginRequestDto(String email, String senha) {
         this.email = email;
         this.senha = senha;
+    }
+
+    public LoginRequestDto(String email, String senha, Perfil perfil) {
+        this.email = email;
+        this.senha = senha;
+        this.perfil = perfil;
     }
 
     public String getEmail() {
@@ -36,5 +50,13 @@ public class LoginRequestDto {
 
     public void setSenha(String senha) {
         this.senha = senha;
+    }
+
+    public Perfil getPerfil() {
+        return perfil;
+    }
+
+    public void setPerfil(Perfil perfil) {
+        this.perfil = perfil;
     }
 }

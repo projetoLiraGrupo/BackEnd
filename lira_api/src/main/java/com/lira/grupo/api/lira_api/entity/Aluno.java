@@ -1,5 +1,8 @@
 package com.lira.grupo.api.lira_api.entity;
 
+import com.fasterxml.jackson.annotation.JsonIgnoreProperties;
+import com.lira.grupo.api.lira_api.config.security.Perfil;
+import com.lira.grupo.api.lira_api.config.security.UsuarioAutenticavel;
 import jakarta.persistence.Column;
 import jakarta.persistence.Entity;
 import jakarta.persistence.FetchType;
@@ -11,18 +14,19 @@ import jakarta.persistence.ManyToOne;
 import jakarta.persistence.Table;
 import org.hibernate.annotations.CreationTimestamp;
 import org.hibernate.annotations.UpdateTimestamp;
-import org.springframework.security.core.GrantedAuthority;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
-import org.springframework.security.core.userdetails.UserDetails;
 
 import java.time.LocalDate;
 import java.time.LocalDateTime;
-import java.util.Collection;
-import java.util.List;
 
 @Entity
 @Table(name = "aluno")
-public class Aluno implements UserDetails {
+// Algumas respostas embutem a entidade Aluno: nunca devolver a senha nem os campos de login.
+@JsonIgnoreProperties(
+        value = {"alunoSenha", "password", "username", "authorities", "accountNonExpired",
+                "accountNonLocked", "credentialsNonExpired", "enabled", "idUsuario", "nomeUsuario", "perfil"},
+        allowSetters = true
+)
+public class Aluno implements UsuarioAutenticavel {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -63,8 +67,18 @@ public class Aluno implements UserDetails {
     }
 
     @Override
-    public Collection<? extends GrantedAuthority> getAuthorities() {
-        return List.of(new SimpleGrantedAuthority("ROLE_USER"));
+    public Integer getIdUsuario() {
+        return idAluno;
+    }
+
+    @Override
+    public String getNomeUsuario() {
+        return alunoNome;
+    }
+
+    @Override
+    public Perfil getPerfil() {
+        return Perfil.ALUNO;
     }
 
     @Override

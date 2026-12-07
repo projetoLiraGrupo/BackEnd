@@ -157,11 +157,9 @@
 
 package com.lira.grupo.api.lira_api.config.security;
 
-import com.lira.grupo.api.lira_api.repository.AlunoRepository;
 import org.springframework.beans.factory.annotation.Value;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
-import org.springframework.http.HttpMethod;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.AuthenticationProvider;
 import org.springframework.security.authentication.ProviderManager;
@@ -170,8 +168,6 @@ import org.springframework.security.config.Customizer;
 import org.springframework.security.config.annotation.web.builders.HttpSecurity;
 import org.springframework.security.config.annotation.web.configuration.EnableWebSecurity;
 import org.springframework.security.config.http.SessionCreationPolicy;
-import org.springframework.security.core.userdetails.UserDetailsService;
-import org.springframework.security.core.userdetails.UsernameNotFoundException;
 import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.security.web.SecurityFilterChain;
@@ -180,6 +176,7 @@ import org.springframework.web.cors.CorsConfiguration;
 import org.springframework.web.cors.CorsConfigurationSource;
 import org.springframework.web.cors.UrlBasedCorsConfigurationSource;
 
+import java.util.ArrayList;
 import java.util.Arrays;
 import java.util.List;
 
@@ -217,31 +214,31 @@ public class SecurityConfigurations {
         return new BCryptPasswordEncoder();
     }
 
+    /**
+     * Um provedor por perfil (ALUNO, PROFESSOR, ADMIN), testados nessa ordem.
+     * Sem perfil na requisição, o login vale para o primeiro perfil em que o
+     * e-mail existe e a senha confere; com perfil, só aquele perfil é testado.
+     */
     @Bean
-    public UserDetailsService userDetailsService(AlunoRepository alunoRepository) {
-        return email -> alunoRepository
-                .findByAlunoEmail(email)
-                .orElseThrow(() -> new UsernameNotFoundException("E-mail ou senha inválidos."));
-    }
-
-    @Bean
-    public AuthenticationProvider authenticationProvider(
-            UserDetailsService userDetailsService,
+    public AuthenticationManager authenticationManager(
+            AutenticacaoService autenticacaoService,
             PasswordEncoder passwordEncoder
     ) {
-        DaoAuthenticationProvider provider = new DaoAuthenticationProvider(userDetailsService);
-        provider.setPasswordEncoder(passwordEncoder);
-        return provider;
-    }
+        List<AuthenticationProvider> providers = new ArrayList<>();
 
-    @Bean
-    public AuthenticationManager authenticationManager(AuthenticationProvider authenticationProvider) {
-        return new ProviderManager(List.of(authenticationProvider));
+        for (Perfil perfil : Perfil.values()) {
+            DaoAuthenticationProvider provider =
+                    new DaoAuthenticationProvider(autenticacaoService.userDetailsService(perfil));
+            provider.setPasswordEncoder(passwordEncoder);
+            providers.add(new PerfilAuthenticationProvider(perfil, provider));
+        }
+
+        return new ProviderManager(providers);
     }
 
     @Bean
     public CorsConfigurationSource corsConfigurationSource(
-            @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5173}") String origins
+            @Value("${app.cors.allowed-origins:http://localhost:3000,http://localhost:5173,http://localhost:8443,http://127.0.0.1:8443}") String origins
     ) {
         CorsConfiguration configuration = new CorsConfiguration();
 

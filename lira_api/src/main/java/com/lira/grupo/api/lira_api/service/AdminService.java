@@ -6,9 +6,11 @@ import com.lira.grupo.api.lira_api.exception.ConflictException;
 import com.lira.grupo.api.lira_api.exception.ResourceNotFoundException;
 import com.lira.grupo.api.lira_api.repository.AdminRepository;
 import com.lira.grupo.api.lira_api.repository.EnderecoRepository;
+import org.springframework.security.crypto.password.PasswordEncoder;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
+import java.util.Locale;
 import java.util.Optional;
 
 @Service
@@ -16,10 +18,16 @@ public class AdminService {
 
     private final AdminRepository adminRepository;
     private final EnderecoRepository enderecoRepository;
+    private final PasswordEncoder passwordEncoder;
 
-    public AdminService(AdminRepository adminRepository, EnderecoRepository enderecoRepository) {
+    public AdminService(
+            AdminRepository adminRepository,
+            EnderecoRepository enderecoRepository,
+            PasswordEncoder passwordEncoder
+    ) {
         this.adminRepository = adminRepository;
         this.enderecoRepository = enderecoRepository;
+        this.passwordEncoder = passwordEncoder;
     }
 
 
@@ -33,9 +41,11 @@ public class AdminService {
     }
 
     public Admin cadastrar(Admin admin, Integer fkEndereco){
-        if(adminRepository.existsByAdminEmail(admin.getAdminEmail())){
+        admin.setAdminEmail(normalizarEmail(admin.getAdminEmail()));
+        if(adminRepository.existsByAdminEmailIgnoreCase(admin.getAdminEmail())){
             throw new ConflictException("Já existe um administrador com esse email");
         }
+        admin.setAdminSenha(passwordEncoder.encode(admin.getAdminSenha()));
         admin.setFkEndereco(buscaEndereco(fkEndereco));
         return adminRepository.save(admin);
     }
@@ -44,10 +54,12 @@ public class AdminService {
         if (!adminRepository.existsById(id)){
             throw new ResourceNotFoundException("Administrador", id);
         }
-        if(adminRepository.existsByAdminEmailAndIdAdminNot(admin.getAdminEmail(), id)){
+        admin.setAdminEmail(normalizarEmail(admin.getAdminEmail()));
+        if(adminRepository.existsByAdminEmailIgnoreCaseAndIdAdminNot(admin.getAdminEmail(), id)){
             throw new ConflictException("Já existe um administrador com esse email");
         }
         admin.setIdAdmin(id);
+        admin.setAdminSenha(passwordEncoder.encode(admin.getAdminSenha()));
         admin.setFkEndereco(buscaEndereco(fkEndereco));
         return adminRepository.save(admin);
     }
@@ -61,13 +73,16 @@ public class AdminService {
     }
 
 
-    // Valida exeções
     public Endereco buscaEndereco(Integer fkEndereco){
         Optional<Endereco> endereco = enderecoRepository.findById(fkEndereco);
         if(endereco.isEmpty()){
             throw new ResourceNotFoundException("Endereco", fkEndereco);
         }
         return endereco.get();
+    }
+
+    private String normalizarEmail(String email) {
+        return email.trim().toLowerCase(Locale.ROOT);
     }
 
 }

@@ -11,7 +11,6 @@ public class AdminResponseDto {
     private LocalDateTime atualizadoEm;
     private String adminNome;
     private String adminEmail;
-    private String adminSenha;
     private Endereco fkEndereco;
 
 
@@ -19,13 +18,12 @@ public class AdminResponseDto {
     }
 
 
-    public AdminResponseDto(Integer idAdmin, LocalDateTime criadoEm, LocalDateTime atualizadoEm, String adminNome, String adminEmail, String adminSenha, Endereco fkEndereco) {
+    public AdminResponseDto(Integer idAdmin, LocalDateTime criadoEm, LocalDateTime atualizadoEm, String adminNome, String adminEmail, Endereco fkEndereco) {
         this.idAdmin = idAdmin;
         this.criadoEm = criadoEm;
         this.atualizadoEm = atualizadoEm;
         this.adminNome = adminNome;
         this.adminEmail = adminEmail;
-        this.adminSenha = adminSenha;
         this.fkEndereco = fkEndereco;
     }
 
@@ -67,14 +65,6 @@ public class AdminResponseDto {
 
     public void setAdminEmail(String adminEmail) {
         this.adminEmail = adminEmail;
-    }
-
-    public String getAdminSenha() {
-        return adminSenha;
-    }
-
-    public void setAdminSenha(String adminSenha) {
-        this.adminSenha = adminSenha;
     }
 
     public Endereco getFkEndereco() {
