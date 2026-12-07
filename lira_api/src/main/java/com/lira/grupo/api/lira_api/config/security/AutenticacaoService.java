@@ -10,10 +10,7 @@ import org.springframework.stereotype.Service;
 import java.util.Locale;
 import java.util.Optional;
 
-/**
- * Encontra o usuário que está fazendo login (ou que é dono de um token)
- * na tabela correspondente ao seu perfil.
- */
+
 @Service
 public class AutenticacaoService {
 
@@ -48,10 +45,7 @@ public class AutenticacaoService {
         };
     }
 
-    /**
-     * {@link UserDetailsService} que só enxerga os usuários de um perfil.
-     * Usado pelo {@code AuthenticationManager} (um provedor por perfil).
-     */
+
     public UserDetailsService userDetailsService(Perfil perfil) {
         return email -> buscarPorEmail(perfil, email)
                 .orElseThrow(() -> new UsernameNotFoundException("E-mail ou senha inválidos."));

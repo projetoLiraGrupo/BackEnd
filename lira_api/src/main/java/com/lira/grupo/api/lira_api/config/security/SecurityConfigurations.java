@@ -214,11 +214,7 @@ public class SecurityConfigurations {
         return new BCryptPasswordEncoder();
     }
 
-    /**
-     * Um provedor por perfil (ALUNO, PROFESSOR, ADMIN), testados nessa ordem.
-     * Sem perfil na requisição, o login vale para o primeiro perfil em que o
-     * e-mail existe e a senha confere; com perfil, só aquele perfil é testado.
-     */
+
     @Bean
     public AuthenticationManager authenticationManager(
             AutenticacaoService autenticacaoService,

@@ -58,10 +58,7 @@ public class TokenService {
         return msg.toString();
     }
 
-    /**
-     * Dados confiáveis extraídos de um token válido: quem é o usuário e em qual
-     * tabela procurá-lo (o mesmo e-mail pode existir em perfis diferentes).
-     */
+
     public record DadosToken(String email, Perfil perfil) {
     }
 

@@ -22,14 +22,6 @@ public class LoginService {
         this.tokenService = tokenService;
     }
 
-    /**
-     * Autentica aluno, professor ou admin pelo e-mail e senha.
-     *
-     * <p>Se {@code request.perfil} vier preenchido, só aquele perfil é testado.
-     * Caso contrário, vale o primeiro perfil (ALUNO, PROFESSOR, ADMIN) em que o
-     * e-mail existe e a senha confere. Credenciais erradas geram
-     * {@code BadCredentialsException}, que vira 401 no {@code GlobalExceptionHandler}.</p>
-     */
     public LoginResponseDto autenticar(LoginRequestDto request) {
         UsernamePasswordAuthenticationToken credenciais = new UsernamePasswordAuthenticationToken(
                 request.getEmail().trim().toLowerCase(Locale.ROOT),
